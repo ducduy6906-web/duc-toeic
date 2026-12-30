@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c69">
+  <meta name="description" content="Website luyện thi TOEIC Reading và Listening - ĐỨC TOEIC">
+  <title>ĐỨC TOEIC | Luyện thi TOEIC</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">D</span><span>ĐỨC <b>TOEIC</b><small>LEARN • PRACTICE • IMPROVE</small></span></a>
+    <div class="top-actions"><span class="level">MỤC TIÊU 600–750</span><button id="installBtn" class="install-btn" hidden>Cài ứng dụng</button></div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div><p class="eyebrow">YOUR TOEIC JOURNEY STARTS HERE</p><h1>Chinh phục TOEIC<br><span>từng bước một.</span></h1><p class="hero-desc">Luyện tập có lộ trình, theo dõi tiến bộ và củng cố kiến thức mỗi ngày.</p><button id="startReading" class="primary-btn">Bắt đầu luyện Reading <span>→</span></button></div>
+      <div class="hero-art"><div class="score-card"><span>YOUR TARGET</span><strong>750</strong><small>KEEP GOING ✦</small></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="floating-book">📘</div></div>
+    </section>
+    <section class="stats">
+      <article><span class="stat-icon">🎯</span><div><strong id="doneCount">0</strong><small>Câu đã làm</small></div></article>
+      <article><span class="stat-icon">⭐</span><div><strong id="accuracy">0%</strong><small>Độ chính xác</small></div></article>
+      <article><span class="stat-icon">🔥</span><div><strong id="streak">0</strong><small>Câu đúng</small></div></article>
+    </section>
+    <section class="section-heading" id="practice"><div><p class="eyebrow">CHỌN LỘ TRÌNH</p><h2>Khu vực luyện tập</h2></div><span class="subtle">Học theo từng phần hoặc làm đề tổng hợp</span></section>
+    <section class="mode-grid">
+      <article class="mode-card reading-card"><div class="mode-top"><span class="mode-icon">📖</span><span class="available">ĐANG ƯU TIÊN</span></div><h3>Reading</h3><p>Luyện ngữ pháp, điền đoạn văn và đọc hiểu.</p><div class="part-list"><button data-part="5"><span>Part 5</span><small>Incomplete Sentences</small><b>→</b></button><button data-part="6"><span>Part 6</span><small>Text Completion</small><b>→</b></button><button data-part="7"><span>Part 7</span><small>Reading Comprehension</small><b>→</b></button></div></article>
+      <article class="mode-card listening-card"><div class="mode-top"><span class="mode-icon">🎧</span><span class="coming">LUYỆN TẬP CƠ BẢN</span></div><h3>Listening</h3><p>Làm quen với các dạng câu hỏi nghe TOEIC.</p><div class="part-list"><button data-part="1"><span>Part 1</span><small>Photographs</small><b>→</b></button><button data-part="2"><span>Part 2</span><small>Question–Response</small><b>→</b></button><button data-part="3"><span>Part 3</span><small>Conversations</small><b>→</b></button><button data-part="4"><span>Part 4</span><small>Talks</small><b>→</b></button></div></article>
+    </section>
+    <section class="test-banner"><div><p class="eyebrow">TEST YOURSELF</p><h2>Sẵn sàng thử sức?</h2><p>Kết hợp các dạng câu hỏi trong một lượt luyện tập.</p></div><button id="mockTest" class="light-btn">Làm bài tổng hợp <span>→</span></button></section>
+    <section id="quizArea" class="quiz-area" hidden></section>
+    <footer>ĐỨC TOEIC <span>•</span> Học đều mỗi ngày, tiến bộ mỗi ngày.</footer>
+  </main>
+  <script src="questions.js"></script><script src="app.js"></script>
+</body>
+</html>
