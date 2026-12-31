@@ -19,7 +19,7 @@ function updateStats(){
  document.getElementById("streak").textContent=saved.correct*10;
  document.getElementById("wrongCount").textContent=saved.wrongIds.length;
  document.getElementById("wrongDescription").textContent=saved.wrongIds.length?saved.wrongIds.length+" câu đang chờ bạn ôn lại":"Chưa có câu sai được lưu";
- document.getElementById("progressDescription").textContent="Độ chính xác hiện tại: "+acc+"%";
+ const progressDescription=document.getElementById("progressDescription");if(progressDescription)progressDescription.textContent="Độ chính xác hiện tại: "+acc+"%";
  const days=document.getElementById("streakDays");if(days)days.textContent=saved.lastStudy?1:0;
  persist();
 }
@@ -45,12 +45,26 @@ function startQuiz(items,title,kind="questions"){
  if(!currentSet.length){alert("Hiện chưa có câu hỏi trong mục này.");return;}
  progressPanel.hidden=true;quizArea.hidden=false;renderQuestion();quizArea.scrollIntoView({behavior:"smooth",block:"start"});
 }
-function startPart(part){startQuiz(allQuestions.filter(q=>q.part===Number(part)),"Part "+part);}
+function startPart(part){
+ const items=allQuestions.filter(q=>q.part===Number(part));
+ if(!items.length){alert("Part này hiện chưa có câu hỏi.");return;}
+ quizArea.hidden=false;progressPanel.hidden=true;quizArea.innerHTML="";
+ const panel=document.createElement("div");panel.className="part-mode-panel";
+ panel.innerHTML='<p class="eyebrow">CHỌN CÁCH LUYỆN TẬP</p><h2>Part '+part+'</h2><p>Đức muốn luyện ngẫu nhiên hay làm lần lượt toàn bộ câu hỏi?</p>';
+ const count=document.createElement("p");count.className="part-question-count";count.textContent="Hiện có "+items.length+" câu hỏi trong Part "+part+".";panel.append(count);
+ const actions=document.createElement("div");actions.className="part-mode-actions";
+ const random=document.createElement("button");random.className="next-btn";random.textContent="🎲 Làm 10 câu ngẫu nhiên";random.onclick=()=>{const shuffled=[...items].sort(()=>Math.random()-.5);startQuiz(shuffled.slice(0,Math.min(10,shuffled.length)),"Part "+part+" – Ngẫu nhiên");};
+ const all=document.createElement("button");all.className="skill-button";all.textContent="📚 Làm tất cả "+items.length+" câu theo danh sách";all.onclick=()=>startQuiz(items,"Part "+part+" – Toàn bộ câu hỏi");
+ actions.append(random,all);panel.append(actions);quizArea.append(panel);quizArea.scrollIntoView({behavior:"smooth",block:"start"});
+}
 function renderQuestion(){
  selected=false;const q=currentSet[currentIndex];quizArea.innerHTML="";
  const head=document.createElement("div");head.className="quiz-head";
  const heading=document.createElement("div");heading.innerHTML='<p class="eyebrow">ĐỨC TOEIC • '+(mode==="vocab"?"VOCABULARY":"PRACTICE")+'</p><h2></h2>';heading.querySelector("h2").textContent=activeTitle;
  const close=document.createElement("button");close.className="close-quiz";close.textContent="Đóng ✕";close.onclick=()=>quizArea.hidden=true;head.append(heading,close);quizArea.append(head);
+ const progressWrap=document.createElement("div");progressWrap.className="practice-progress";
+ const progressText=document.createElement("div");progressText.className="practice-progress-text";progressText.textContent="Đã làm "+currentIndex+" / "+currentSet.length+" câu · Còn "+(currentSet.length-currentIndex)+" câu";
+ const progressTrack=document.createElement("div");progressTrack.className="practice-progress-track";const progressFill=document.createElement("div");progressFill.className="practice-progress-fill";progressFill.style.width=(currentIndex/currentSet.length*100)+"%";progressTrack.append(progressFill);progressWrap.append(progressText,progressTrack);quizArea.append(progressWrap);
  const meta=document.createElement("div");meta.className="question-meta";meta.textContent="CÂU "+(currentIndex+1)+" / "+currentSet.length;quizArea.append(meta);
  const question=document.createElement("div");question.className="question-text";question.textContent=q.q;quizArea.append(question);
  if(q.audio){const listen=document.createElement("button");listen.className="install-btn";listen.textContent="🔊 Nghe câu tiếng Anh";listen.onclick=()=>speak(q.audio);quizArea.append(listen);}
