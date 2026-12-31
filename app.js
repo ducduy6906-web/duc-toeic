@@ -172,6 +172,6 @@ document.getElementById("startVocab").onclick=startVocabulary;
 document.getElementById("showProgress").onclick=showProgress;
 updateStats();
 const bankCount=document.getElementById("questionBankCount");if(bankCount)bankCount.textContent="Kho câu hỏi hiện có: "+allQuestions.length+" câu Reading & Listening.";
-buildLibrary();updateResumeButton();
+updateResumeButton();
 let installPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;const btn=document.getElementById("installBtn");btn.hidden=false;btn.onclick=async()=>{if(installPrompt){installPrompt.prompt();installPrompt=null;}};});
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
