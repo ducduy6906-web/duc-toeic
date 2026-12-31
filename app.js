@@ -67,9 +67,10 @@ function buildLibrary(){
   {title:"Part 7 – Đọc hiểu",desc:"Đọc thông báo, email và tìm thông tin.",part:7},
   {title:"Listening – Làm quen 4 phần",desc:"Luyện tập nghe Part 1 đến Part 4.",parts:[1,2,3,4]},
   {title:"Đề tổng hợp số 1",desc:"Bài luyện trộn Reading và Listening.",all:true},
-  {title:"Reading mini test",desc:"Tập trung ba phần Reading.",parts:[5,6,7]}
+  {title:"Reading mini test",desc:"Tập trung ba phần Reading.",parts:[5,6,7]},
+  {title:"Đề 1 – MS Hoa TOEIC",desc:"Làm trọn bộ 100 câu Reading theo đề cô Hoa, có đoạn văn và đáp án.",filter:"msHoa"}
  ];
- sets.forEach(s=>{const qs=s.all?allQuestions:s.parts?allQuestions.filter(q=>s.parts.includes(q.part)):allQuestions.filter(q=>q.part===s.part);lib.append(makeCard(s.title,s.desc,qs.length,()=>startQuiz(qs,s.title),"BỘ ĐỀ"));});
+ sets.forEach(s=>{const qs=s.filter==="msHoa"?allQuestions.filter(q=>q.source==="MS HOA TOEIC - ĐỀ 1"):s.all?allQuestions:s.parts?allQuestions.filter(q=>s.parts.includes(q.part)):allQuestions.filter(q=>q.part===s.part);lib.append(makeCard(s.title,s.desc,qs.length,()=>startQuiz(qs,s.title),"BỘ ĐỀ"));});
 }
 function startQuiz(items,title,kind="questions"){
  currentSet=[...items];currentIndex=0;correctInSet=0;mode=kind;activeTitle=title;selected=false;
