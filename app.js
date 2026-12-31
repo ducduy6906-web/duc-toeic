@@ -2,7 +2,8 @@ const allQuestions=window.TOEIC_QUESTIONS||[];
 const quizArea=document.getElementById("quizArea"),progressPanel=document.getElementById("progressPanel");
 const STORE="ducToeicLearningV2";
 const initial={done:0,correct:0,wrongIds:[],history:[],lastStudy:null};
-let savedData=null;\ntry{savedData=JSON.parse(localStorage.getItem(STORE)||"null");}catch(error){savedData=null;}
+let savedData=null;
+try{savedData=JSON.parse(localStorage.getItem(STORE)||"null");}catch(error){savedData=null;}
 if(!savedData){let old=null;try{old=JSON.parse(localStorage.getItem("ducToeicStats")||"null");}catch(error){old=null;}savedData=old?{...initial,done:old.done||0,correct:old.correct||0}:initial;}
 let saved={...initial,...savedData};
 let currentSet=[],currentIndex=0,selected=false,correctInSet=0,mode="questions",activeTitle="",vocabSet=[];
