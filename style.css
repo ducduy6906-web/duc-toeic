@@ -83,3 +83,49 @@ body.quiz-mode #quizArea .part-mode-panel>p{font-size:15px}
  body.quiz-mode #quizArea .quiz-footer{align-items:flex-start;flex-direction:column}
  #resumeStudy{margin:12px 0 0;width:100%}
 }
+
+
+/* Compact practice viewport: keep ordinary questions and controls visible together */
+html:has(body.quiz-mode),body.quiz-mode{height:100%;overflow:hidden}
+body.quiz-mode #quizArea:not([hidden]){
+ position:fixed;inset:0;height:100vh;height:100dvh;overflow:hidden;
+ display:flex;flex-direction:column;gap:0;
+ padding:clamp(12px,2.1vh,22px) clamp(16px,3vw,42px);
+}
+body.quiz-mode #quizArea .quiz-head{flex:0 0 auto;padding:4px 0 12px;margin:0 auto;width:100%;max-width:1060px}
+body.quiz-mode #quizArea .quiz-head h2{font-size:clamp(18px,2.2vw,27px);line-height:1.15}
+body.quiz-mode #quizArea .practice-progress{flex:0 0 auto;width:100%;max-width:1060px;margin:12px auto 0}
+body.quiz-mode #quizArea .practice-progress-text{font-size:clamp(10px,1vw,12px);margin-bottom:6px}
+body.quiz-mode #quizArea .practice-progress-track{height:7px}
+body.quiz-mode #quizArea .question-meta{flex:0 0 auto;width:100%;max-width:1060px;margin:clamp(10px,2vh,20px) auto 0;font-size:10px}
+body.quiz-mode #quizArea .question-text{flex:0 0 auto;width:100%;max-width:1060px;margin:8px auto clamp(10px,2vh,18px);font-size:clamp(16px,1.7vw,22px);line-height:1.42}
+body.quiz-mode #quizArea .answers{flex:0 0 auto;width:100%;max-width:1060px;margin:0 auto;gap:clamp(7px,1.2vh,12px)}
+body.quiz-mode #quizArea .answer{min-height:0;padding:clamp(10px,1.5vh,15px) clamp(12px,1.5vw,18px);font-size:clamp(12px,1.1vw,15px);line-height:1.35}
+body.quiz-mode #quizArea .feedback{flex:0 1 auto;width:100%;max-width:1060px;max-height:18vh;overflow:auto;margin:clamp(8px,1.3vh,13px) auto 0;padding:clamp(9px,1.2vh,13px) 15px;font-size:clamp(11px,.95vw,13px);line-height:1.45}
+body.quiz-mode #quizArea .quiz-footer{flex:0 0 auto;width:100%;max-width:1060px;margin:auto auto 0;padding:clamp(8px,1.2vh,13px) 0 0;gap:12px}
+body.quiz-mode #quizArea .next-btn{padding:clamp(9px,1.3vh,13px) 19px;font-size:13px}
+body.quiz-mode #quizArea .part-mode-panel{width:100%;max-width:900px;margin:auto;padding:clamp(20px,4vh,42px)}
+body.quiz-mode #quizArea .part-mode-panel .quiz-head{padding:0 0 12px}
+@media(max-width:700px){
+ body.quiz-mode #quizArea:not([hidden]){padding:12px 13px}
+ body.quiz-mode #quizArea .quiz-head{padding-bottom:9px}
+ body.quiz-mode #quizArea .practice-progress{margin-top:10px}
+ body.quiz-mode #quizArea .question-meta{margin-top:12px}
+ body.quiz-mode #quizArea .question-text{font-size:16px;line-height:1.38;margin:7px auto 11px}
+ body.quiz-mode #quizArea .answers{grid-template-columns:1fr;gap:7px}
+ body.quiz-mode #quizArea .answer{padding:10px 12px;font-size:13px}
+ body.quiz-mode #quizArea .feedback{max-height:20vh;font-size:11px;margin-top:8px;padding:9px 11px}
+ body.quiz-mode #quizArea .quiz-footer{padding-top:8px;align-items:center;flex-direction:row}
+ body.quiz-mode #quizArea .quiz-footer span{font-size:10px}
+ body.quiz-mode #quizArea .next-btn{padding:10px 13px;font-size:12px}
+}
+@media(max-height:650px) and (min-width:701px){
+ body.quiz-mode #quizArea:not([hidden]){padding-top:8px;padding-bottom:8px}
+ body.quiz-mode #quizArea .practice-progress{margin-top:7px}
+ body.quiz-mode #quizArea .question-meta{margin-top:8px}
+ body.quiz-mode #quizArea .question-text{font-size:17px;margin:6px auto 8px}
+ body.quiz-mode #quizArea .answer{padding:8px 12px}
+ body.quiz-mode #quizArea .feedback{max-height:13vh;margin-top:6px}
+ body.quiz-mode #quizArea .quiz-footer{padding-top:6px}
+}
+/* Long reading passages may use the viewport's internal content area rather than shrinking text illegibly. */
