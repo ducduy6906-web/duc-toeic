@@ -1,4 +1,4 @@
-const allQuestions=window.TOEIC_QUESTIONS||[];
+const allQuestions=(window.TOEIC_QUESTIONS||[]).flat(Infinity).filter(q=>q&&typeof q==="object"&&q.part!==undefined);
 const quizArea=document.getElementById("quizArea"),progressPanel=document.getElementById("progressPanel");
 const STORE="ducToeicLearningV2";
 const initial={done:0,correct:0,wrongIds:[],history:[],lastStudy:null};
