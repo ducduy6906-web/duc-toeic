@@ -129,3 +129,5 @@ body.quiz-mode #quizArea .part-mode-panel .quiz-head{padding:0 0 12px}
  body.quiz-mode #quizArea .quiz-footer{padding-top:6px}
 }
 /* Long reading passages may use the viewport's internal content area rather than shrinking text illegibly. */
+
+.passage-text{white-space:pre-wrap;background:#f4f6fb;border:1px solid #e2e7f0;border-radius:14px;padding:16px 18px;margin:12px 0 16px;line-height:1.65;color:#29364d;font-size:15px;max-height:42vh;overflow:auto}.bank-count{margin:8px 0 18px;color:#59677f;font-weight:700}
