@@ -16,10 +16,11 @@ function updateStats(){
  const acc=saved.done?Math.round(saved.correct/saved.done*100):0;
  document.getElementById("doneCount").textContent=saved.done;
  document.getElementById("accuracy").textContent=acc+"%";
- document.getElementById("streak").textContent=saved.correct;
+ document.getElementById("streak").textContent=saved.correct*10;
  document.getElementById("wrongCount").textContent=saved.wrongIds.length;
  document.getElementById("wrongDescription").textContent=saved.wrongIds.length?saved.wrongIds.length+" câu đang chờ bạn ôn lại":"Chưa có câu sai được lưu";
  document.getElementById("progressDescription").textContent="Độ chính xác hiện tại: "+acc+"%";
+ const days=document.getElementById("streakDays");if(days)days.textContent=saved.lastStudy?1:0;
  persist();
 }
 function makeCard(title,desc,count,action,tag="BÀI LUYỆN"){
@@ -111,7 +112,8 @@ function showProgress(){
 }
 function speak(text){if(!("speechSynthesis"in window)){alert("Trình duyệt chưa hỗ trợ phát âm thanh.");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.88;speechSynthesis.speak(u);}
 document.querySelectorAll("[data-part]").forEach(b=>b.addEventListener("click",()=>startPart(b.dataset.part)));
-document.getElementById("startReading").onclick=()=>document.getElementById("practice").scrollIntoView({behavior:"smooth"});
+document.getElementById("startReading").onclick=()=>document.querySelector(".mode-grid").scrollIntoView({behavior:"smooth"});
+document.getElementById("goListening").onclick=()=>document.querySelectorAll(".mode-card")[1].scrollIntoView({behavior:"smooth"});
 document.getElementById("reviewWrong").onclick=startWrong;
 document.getElementById("startVocab").onclick=startVocabulary;
 document.getElementById("showProgress").onclick=showProgress;
