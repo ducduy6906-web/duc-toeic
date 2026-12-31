@@ -2,34 +2,48 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123c69"><meta name="description" content="Luyện thi TOEIC mục tiêu 600–750">
-<title>ĐỨC TOEIC | Luyện thi TOEIC</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css?v=4">
+<meta name="theme-color" content="#f7f8fc"><meta name="description" content="ĐỨC TOEIC - Luyện thi TOEIC mục tiêu 600–750">
+<title>ĐỨC TOEIC | Luyện thi TOEIC</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#"><span class="brand-mark">D</span><span>ĐỨC <b>TOEIC</b><small>LEARN • PRACTICE • IMPROVE</small></span></a><div class="top-actions"><span class="level">MỤC TIÊU 600–750</span><button id="installBtn" class="install-btn" hidden>Cài ứng dụng</button></div></header>
-<main class="container">
-<section class="hero"><div><p class="eyebrow">YOUR TOEIC JOURNEY STARTS HERE</p><h1>Chinh phục TOEIC<br><span>từng bước một.</span></h1><p class="hero-desc">Luyện tập theo lộ trình, ôn lại câu sai và theo dõi tiến bộ của bạn mỗi ngày.</p><button id="startReading" class="primary-btn">Bắt đầu luyện Reading <span>→</span></button></div><div class="hero-art"><div class="score-card"><span>YOUR TARGET</span><strong>750</strong><small>KEEP GOING ✦</small></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="floating-book">📘</div></div></section>
-<section class="stats">
-<article><span class="stat-icon">🎯</span><div><strong id="doneCount">0</strong><small>Lượt trả lời</small></div></article>
-<article><span class="stat-icon">⭐</span><div><strong id="accuracy">0%</strong><small>Tỷ lệ chính xác</small></div></article>
-<article><span class="stat-icon">🔥</span><div><strong id="streak">0</strong><small>Câu trả lời đúng</small></div></article>
-<article><span class="stat-icon">📝</span><div><strong id="wrongCount">0</strong><small>Câu cần ôn lại</small></div></article>
-</section>
-<section class="section-heading" id="practice"><div><p class="eyebrow">CHỌN LỘ TRÌNH</p><h2>Luyện tập theo từng phần</h2></div><span class="subtle">Chọn đúng phần bạn muốn cải thiện</span></section>
-<section class="mode-grid">
-<article class="mode-card"><div class="mode-top"><span class="mode-icon">📖</span><span class="available">ƯU TIÊN</span></div><h3>Reading</h3><p>Ngữ pháp, điền đoạn văn và đọc hiểu.</p><div class="part-list"><button data-part="5"><span>Part 5</span><small>Incomplete Sentences</small><b>→</b></button><button data-part="6"><span>Part 6</span><small>Text Completion</small><b>→</b></button><button data-part="7"><span>Part 7</span><small>Reading Comprehension</small><b>→</b></button></div></article>
-<article class="mode-card"><div class="mode-top"><span class="mode-icon">🎧</span><span class="coming">CƠ BẢN</span></div><h3>Listening</h3><p>Làm quen với các dạng câu hỏi nghe.</p><div class="part-list"><button data-part="1"><span>Part 1</span><small>Photographs</small><b>→</b></button><button data-part="2"><span>Part 2</span><small>Question–Response</small><b>→</b></button><button data-part="3"><span>Part 3</span><small>Conversations</small><b>→</b></button><button data-part="4"><span>Part 4</span><small>Talks</small><b>→</b></button></div></article>
-</section>
-<section class="section-heading section-gap"><div><p class="eyebrow">YOUR PRACTICE LIBRARY</p><h2>Danh sách bài luyện tập</h2></div><span class="subtle">Mỗi bộ đề có nội dung riêng, không chỉ xáo trộn ngẫu nhiên</span></section>
-<section id="testLibrary" class="test-library"></section>
-<section class="tools-grid">
-<article class="tool-card"><div class="tool-icon">🔁</div><h3>Ôn tập câu đã sai</h3><p>Làm lại những câu bạn từng chọn chưa chính xác.</p><strong id="wrongDescription">Chưa có câu sai được lưu</strong><button id="reviewWrong" class="secondary-btn">Làm câu sai <span>→</span></button></article>
-<article class="tool-card"><div class="tool-icon">📚</div><h3>Trắc nghiệm từ vựng</h3><p>Nhìn từ tiếng Anh và chọn nghĩa tiếng Việt phù hợp.</p><strong id="vocabDescription">Từ vựng TOEIC theo chủ đề</strong><button id="startVocab" class="secondary-btn">Học từ vựng <span>→</span></button></article>
-<article class="tool-card"><div class="tool-icon">📊</div><h3>Thống kê học tập</h3><p>Xem tổng quan kết quả và lịch sử luyện tập trên thiết bị.</p><strong id="progressDescription">Tiến trình được lưu tự động</strong><button id="showProgress" class="secondary-btn">Xem thống kê <span>→</span></button></article>
-</section>
-<section id="progressPanel" class="progress-panel" hidden></section>
-<section id="quizArea" class="quiz-area" hidden></section>
-<footer>ĐỨC TOEIC <span>•</span> Học đều mỗi ngày, tiến bộ mỗi ngày.</footer>
+<header class="site-header">
+ <a class="brand" href="#"><span class="brand-mark">D</span><span class="brand-name">ĐỨC TOEIC<small>LEARN • PRACTICE • ACHIEVE</small></span></a>
+ <nav class="main-nav">
+  <a class="active" href="#">Trang chủ</a><a href="#practice">Reading</a><a href="#listening">Listening</a><a href="#vocabulary">Từ vựng</a><button id="showProgress" type="button">Tiến độ</button>
+ </nav>
+ <button id="installBtn" class="install-btn" hidden>Cài ứng dụng</button>
+</header>
+<main class="container dashboard">
+ <section class="welcome-row">
+  <div><h1>Hôm nay mình học gì nhỉ? 👋</h1><p>Bắt đầu với một bài ngắn để giữ nhịp học nhé.</p></div>
+  <div class="streak-chip"><span>🔥</span><div><strong id="streakDays">0</strong><small>ngày học liên tiếp</small></div></div>
+ </section>
+ <section class="stats">
+  <article><span class="stat-icon">✍️</span><div><small>Câu đã làm</small><strong id="doneCount">0</strong></div></article>
+  <article><span class="stat-icon">🎯</span><div><small>Độ chính xác</small><strong id="accuracy">0%</strong></div></article>
+  <article><span class="stat-icon">⭐</span><div><small>XP tích lũy</small><strong id="streak">0</strong></div></article>
+  <article><span class="stat-icon">📘</span><div><small>Câu cần ôn lại</small><strong id="wrongCount">0</strong></div></article>
+ </section>
+ <section class="section-heading" id="practice"><div><p class="eyebrow">CHỌN KỸ NĂNG</p><h2>Khu vực luyện tập</h2></div><span class="focus-pill">Reading first ✨</span></section>
+ <section class="skill-grid">
+  <article class="skill-card reading-card"><div class="skill-emoji">📖</div><p class="skill-label">ƯU TIÊN SỐ 1</p><h2>Reading</h2><p class="skill-desc">Part 5, Part 6, Part 7: ngữ pháp, điền từ và đọc hiểu.</p><div class="skill-bottom"><b>3 dạng bài</b><span>→</span></div><button id="startReading" class="skill-button">Luyện Reading</button></article>
+  <article class="skill-card listening-card" id="listening"><div class="skill-emoji">🎧</div><p class="skill-label">SKILL 02</p><h2>Listening</h2><p class="skill-desc">Part 1–4: hình ảnh, hỏi đáp, hội thoại và bài nói ngắn.</p><div class="skill-bottom"><b>4 dạng bài</b><span>→</span></div><button id="goListening" class="skill-button">Luyện Listening</button></article>
+  <article class="skill-card vocab-card" id="vocabulary"><div class="skill-emoji">🗂️</div><p class="skill-label">BUILD YOUR WORD BANK</p><h2>Sổ tay từ vựng</h2><p class="skill-desc">Học từ mới, nghĩa tiếng Việt và luyện trắc nghiệm ghi nhớ.</p><div class="skill-bottom"><b id="vocabDescription">30 từ vựng TOEIC</b><span>→</span></div><button id="startVocab" class="skill-button">Mở sổ tay</button></article>
+ </section>
+ <section class="section-heading section-gap"><div><p class="eyebrow">PRACTICE LIBRARY</p><h2>Chọn dạng bài muốn luyện</h2></div><span class="subtle">Luyện theo từng phần hoặc chọn bộ đề tổng hợp</span></section>
+ <section class="mode-grid">
+  <article class="mode-card"><div class="mode-top"><span class="mode-icon">📖</span><span class="available">ƯU TIÊN</span></div><h3>Reading</h3><p>Ngữ pháp, điền đoạn văn và đọc hiểu.</p><div class="part-list"><button data-part="5"><span>Part 5</span><small>Incomplete Sentences</small><b>→</b></button><button data-part="6"><span>Part 6</span><small>Text Completion</small><b>→</b></button><button data-part="7"><span>Part 7</span><small>Reading Comprehension</small><b>→</b></button></div></article>
+  <article class="mode-card"><div class="mode-top"><span class="mode-icon">🎧</span><span class="coming">CƠ BẢN</span></div><h3>Listening</h3><p>Làm quen với các dạng câu hỏi nghe.</p><div class="part-list"><button data-part="1"><span>Part 1</span><small>Photographs</small><b>→</b></button><button data-part="2"><span>Part 2</span><small>Question–Response</small><b>→</b></button><button data-part="3"><span>Part 3</span><small>Conversations</small><b>→</b></button><button data-part="4"><span>Part 4</span><small>Talks</small><b>→</b></button></div></article>
+ </section>
+ <section class="section-heading section-gap"><div><p class="eyebrow">YOUR PRACTICE LIBRARY</p><h2>Danh sách đề luyện tập</h2></div></section>
+ <section id="testLibrary" class="test-library"></section>
+ <section class="tools-grid">
+  <article class="tool-card"><div class="tool-icon">🔁</div><h3>Ôn tập câu đã sai</h3><p>Làm lại những câu bạn từng chọn chưa chính xác.</p><strong id="wrongDescription">Chưa có câu sai được lưu</strong><button id="reviewWrong" class="secondary-btn">Làm câu sai <span>→</span></button></article>
+ </section>
+ <section id="progressPanel" class="progress-panel" hidden></section>
+ <section id="quizArea" class="quiz-area" hidden></section>
+ <footer>ĐỨC TOEIC <span>•</span> Học đều mỗi ngày, tiến bộ mỗi ngày.</footer>
 </main>
-<script src="questions.js?v=4"></script><script src="app.js?v=4"></script>
+<script src="questions.js?v=5"></script><script src="app.js?v=5"></script>
 </body></html>
