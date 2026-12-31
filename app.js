@@ -17,9 +17,10 @@ function clearActiveSession(){localStorage.removeItem(SESSION_KEY);updateResumeB
 function enterStudyScreen(){document.body.classList.add("quiz-mode");quizArea.hidden=false;progressPanel.hidden=true;window.scrollTo({top:0,behavior:"instant"});}
 function exitStudyScreen(){
  if(currentSet.length){
-  if(selected&&currentIndex<currentSet.length-1)currentIndex++;
-  if(selected&&currentIndex>=currentSet.length-1&&selected){clearActiveSession();}
-  else saveActiveSession();
+  if(selected){
+   if(currentIndex<currentSet.length-1){currentIndex++;selected=false;saveActiveSession();}
+   else clearActiveSession();
+  }else saveActiveSession();
  }
  document.body.classList.remove("quiz-mode");
  quizArea.hidden=true;
@@ -76,6 +77,7 @@ function startQuiz(items,title,kind="questions"){
  enterStudyScreen();saveActiveSession();renderQuestion();updateResumeButton();
 }
 function startPart(part){
+ currentSet=[];selected=false;
  const items=allQuestions.filter(q=>q.part===Number(part));
  if(!items.length){alert("Part này hiện chưa có câu hỏi.");return;}
  enterStudyScreen();quizArea.innerHTML="";
