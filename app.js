@@ -1,25 +1,117 @@
-const allQuestions = window.TOEIC_QUESTIONS || [];
-const quizArea = document.getElementById("quizArea");
-let currentSet = [], currentIndex = 0, selected = false, correctInSet = 0;
-let stats = JSON.parse(localStorage.getItem("ducToeicStats") || '{"done":0,"correct":0}');
-function updateStats(){document.getElementById("doneCount").textContent=stats.done;document.getElementById("accuracy").textContent=(stats.done?Math.round(stats.correct/stats.done*100):0)+"%";document.getElementById("streak").textContent=stats.correct;localStorage.setItem("ducToeicStats",JSON.stringify(stats));}
-function shuffle(items){return [...items].sort(()=>Math.random()-.5)}
-function startQuiz(part){currentSet=shuffle(part==="all"?allQuestions:allQuestions.filter(q=>q.part===Number(part)));currentIndex=0;correctInSet=0;if(!currentSet.length){alert("Phần này chưa có câu hỏi.");return;}quizArea.hidden=false;renderQuestion();quizArea.scrollIntoView({behavior:"smooth",block:"start"});}
-function renderQuestion(){selected=false;const q=currentSet[currentIndex];quizArea.innerHTML="";
-const head=document.createElement("div");head.className="quiz-head";head.innerHTML='<div><p class="eyebrow">LUYỆN TẬP TOEIC</p><h2>'+q.type+'</h2></div><button class="close-quiz">Đóng ✕</button>';head.querySelector("button").onclick=()=>{quizArea.hidden=true;};quizArea.append(head);
-const meta=document.createElement("div");meta.className="question-meta";meta.textContent="CÂU "+(currentIndex+1)+" / "+currentSet.length;quizArea.append(meta);
-const question=document.createElement("div");question.className="question-text";question.textContent=q.q;quizArea.append(question);
-if(q.audio){const listen=document.createElement("button");listen.className="install-btn";listen.textContent="🔊 Nghe câu tiếng Anh";listen.onclick=()=>speak(q.audio);quizArea.append(listen);}
-const answers=document.createElement("div");answers.className="answers";q.choices.forEach((choice,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=choice;b.onclick=()=>choose(i,b,answers,q);answers.append(b);});quizArea.append(answers);
-const feedback=document.createElement("div");feedback.className="feedback";feedback.hidden=true;feedback.id="feedback";quizArea.append(feedback);
-const footer=document.createElement("div");footer.className="quiz-footer";footer.innerHTML='<span id="scoreText">Đã đúng '+correctInSet+' câu trong lượt này</span><button class="next-btn" disabled>'+(currentIndex===currentSet.length-1?"Xem kết quả":"Câu tiếp theo →")+'</button>';footer.querySelector("button").onclick=nextQuestion;quizArea.append(footer);
+const allQuestions=window.TOEIC_QUESTIONS||[];
+const quizArea=document.getElementById("quizArea"),progressPanel=document.getElementById("progressPanel");
+const STORE="ducToeicLearningV2";
+const initial={done:0,correct:0,wrongIds:[],history:[],lastStudy:null};
+let saved={...initial,...JSON.parse(localStorage.getItem(STORE)||"{}")};
+let currentSet=[],currentIndex=0,selected=false,correctInSet=0,mode="questions",activeTitle="",vocabSet=[];
+const vocab=[
+["accommodate","cung cấp chỗ ở; đáp ứng"],["annual","hằng năm"],["applicant","người আবেদন; ứng viên"],["appointment","cuộc hẹn"],["authorize","ủy quyền; cho phép"],["complimentary","miễn phí; tặng kèm"],["deadline","hạn chót"],["delay","sự trì hoãn"],["eligible","đủ điều kiện"],["equipment","thiết bị"],["expand","mở rộng"],["inquire","hỏi; yêu cầu thông tin"],["maintenance","sự bảo trì"],["negotiate","đàm phán"],["notify","thông báo"],["obtain","đạt được; có được"],["outstanding","xuất sắc; còn tồn đọng"],["purchase","mua hàng"],["reimburse","hoàn tiền"],["reservation","sự đặt trước"],["revenue","doanh thu"],["shipment","lô hàng; sự vận chuyển"],["supervisor","người giám sát"],["vacancy","vị trí tuyển dụng"],["warehouse","nhà kho"],["efficient","hiệu quả"],["inconvenience","sự bất tiện"],["additional","bổ sung; thêm"],["commence","bắt đầu"],["extension","sự gia hạn; phần mở rộng"]
+];
+function persist(){localStorage.setItem(STORE,JSON.stringify(saved));}
+function keyOf(q){return String(q.part)+"::"+q.q;}
+function updateStats(){
+ const acc=saved.done?Math.round(saved.correct/saved.done*100):0;
+ document.getElementById("doneCount").textContent=saved.done;
+ document.getElementById("accuracy").textContent=acc+"%";
+ document.getElementById("streak").textContent=saved.correct;
+ document.getElementById("wrongCount").textContent=saved.wrongIds.length;
+ document.getElementById("wrongDescription").textContent=saved.wrongIds.length?saved.wrongIds.length+" câu đang chờ bạn ôn lại":"Chưa có câu sai được lưu";
+ document.getElementById("progressDescription").textContent="Độ chính xác hiện tại: "+acc+"%";
+ persist();
 }
-function choose(index,button,answers,q){if(selected)return;selected=true;stats.done++;const right=index===q.answer;if(right){stats.correct++;correctInSet++;button.classList.add("correct");}else{button.classList.add("wrong");answers.children[q.answer].classList.add("correct");}updateStats();const f=document.getElementById("feedback");f.hidden=false;f.innerHTML='<b>'+(right?"✓ Chính xác!":"✗ Chưa đúng rồi.")+'</b><br>'+q.explain+(q.vi?'<br><i>Dịch: '+q.vi+'</i>':"");document.querySelector(".next-btn").disabled=false;document.getElementById("scoreText").textContent="Đã đúng "+correctInSet+" câu trong lượt này";}
-function nextQuestion(){if(currentIndex<currentSet.length-1){currentIndex++;renderQuestion();}else{quizArea.innerHTML='<div class="quiz-head"><div><p class="eyebrow">HOÀN THÀNH</p><h2>Bạn đã hoàn thành lượt luyện tập!</h2></div></div><p>Bạn trả lời đúng <b>'+correctInSet+'/'+currentSet.length+'</b> câu.</p><button class="next-btn" id="retry">Làm lại phần này</button> <button class="close-quiz" id="closeResult">Đóng</button>';document.getElementById("retry").onclick=()=>startQuiz(currentSet[0].part);document.getElementById("closeResult").onclick=()=>quizArea.hidden=true;}}
-function speak(text){if(!("speechSynthesis" in window)){alert("Trình duyệt chưa hỗ trợ phát âm thanh.");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.88;speechSynthesis.speak(u);}
-document.querySelectorAll("[data-part]").forEach(b=>b.addEventListener("click",()=>startQuiz(b.dataset.part)));
-document.getElementById("startReading").onclick=()=>{document.getElementById("practice").scrollIntoView({behavior:"smooth"});};
-document.getElementById("mockTest").onclick=()=>startQuiz("all");
-updateStats();
+function makeCard(title,desc,count,action,tag="BÀI LUYỆN"){
+ const el=document.createElement("article");el.className="test-card";
+ el.innerHTML='<div class="test-card-top"><span class="test-tag">'+tag+'</span><span class="test-count">'+count+' câu</span></div><h3></h3><p></p><button class="secondary-btn">Bắt đầu <span>→</span></button>';
+ el.querySelector("h3").textContent=title;el.querySelector("p").textContent=desc;el.querySelector("button").onclick=action;return el;
+}
+function buildLibrary(){
+ const lib=document.getElementById("testLibrary");lib.innerHTML="";
+ const sets=[
+  {title:"Part 5 – Ngữ pháp & từ loại",desc:"Luyện chọn đáp án hoàn thành câu.",part:5},
+  {title:"Part 6 – Hoàn thành đoạn văn",desc:"Đọc ngữ cảnh và chọn từ phù hợp.",part:6},
+  {title:"Part 7 – Đọc hiểu",desc:"Đọc thông báo, email và tìm thông tin.",part:7},
+  {title:"Listening – Làm quen 4 phần",desc:"Luyện tập nghe Part 1 đến Part 4.",parts:[1,2,3,4]},
+  {title:"Đề tổng hợp số 1",desc:"Bài luyện trộn Reading và Listening.",all:true},
+  {title:"Reading mini test",desc:"Tập trung ba phần Reading.",parts:[5,6,7]}
+ ];
+ sets.forEach(s=>{const qs=s.all?allQuestions:s.parts?allQuestions.filter(q=>s.parts.includes(q.part)):allQuestions.filter(q=>q.part===s.part);lib.append(makeCard(s.title,s.desc,qs.length,()=>startQuiz(qs,s.title),"BỘ ĐỀ"));});
+}
+function startQuiz(items,title,kind="questions"){
+ currentSet=[...items];currentIndex=0;correctInSet=0;mode=kind;activeTitle=title;
+ if(!currentSet.length){alert("Hiện chưa có câu hỏi trong mục này.");return;}
+ progressPanel.hidden=true;quizArea.hidden=false;renderQuestion();quizArea.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function startPart(part){startQuiz(allQuestions.filter(q=>q.part===Number(part)),"Part "+part);}
+function renderQuestion(){
+ selected=false;const q=currentSet[currentIndex];quizArea.innerHTML="";
+ const head=document.createElement("div");head.className="quiz-head";
+ const heading=document.createElement("div");heading.innerHTML='<p class="eyebrow">ĐỨC TOEIC • '+(mode==="vocab"?"VOCABULARY":"PRACTICE")+'</p><h2></h2>';heading.querySelector("h2").textContent=activeTitle;
+ const close=document.createElement("button");close.className="close-quiz";close.textContent="Đóng ✕";close.onclick=()=>quizArea.hidden=true;head.append(heading,close);quizArea.append(head);
+ const meta=document.createElement("div");meta.className="question-meta";meta.textContent="CÂU "+(currentIndex+1)+" / "+currentSet.length;quizArea.append(meta);
+ const question=document.createElement("div");question.className="question-text";question.textContent=q.q;quizArea.append(question);
+ if(q.audio){const listen=document.createElement("button");listen.className="install-btn";listen.textContent="🔊 Nghe câu tiếng Anh";listen.onclick=()=>speak(q.audio);quizArea.append(listen);}
+ const answers=document.createElement("div");answers.className="answers";
+ q.choices.forEach((choice,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=choice;b.onclick=()=>choose(i,b,answers,q);answers.append(b);});quizArea.append(answers);
+ const feedback=document.createElement("div");feedback.className="feedback";feedback.hidden=true;feedback.id="feedback";quizArea.append(feedback);
+ const footer=document.createElement("div");footer.className="quiz-footer";
+ const score=document.createElement("span");score.id="scoreText";score.textContent="Đúng "+correctInSet+" câu trong lượt này";
+ const next=document.createElement("button");next.className="next-btn";next.disabled=true;next.textContent=currentIndex===currentSet.length-1?"Xem kết quả":"Câu tiếp theo →";next.onclick=nextQuestion;footer.append(score,next);quizArea.append(footer);
+}
+function choose(index,button,answers,q){
+ if(selected)return;selected=true;
+ const right=index===q.answer;
+ if(mode!=="vocab"){
+  saved.done++;if(right)saved.correct++;
+  const key=keyOf(q);
+  if(right)saved.wrongIds=saved.wrongIds.filter(x=>x!==key);
+  else if(!saved.wrongIds.includes(key))saved.wrongIds.push(key);
+  saved.history.unshift({title:activeTitle,date:new Date().toLocaleString("vi-VN"),correct:right});
+  saved.history=saved.history.slice(0,100);saved.lastStudy=new Date().toISOString();persist();updateStats();
+ }
+ if(right){correctInSet++;button.classList.add("correct");}else{button.classList.add("wrong");answers.children[q.answer].classList.add("correct");}
+ const f=document.getElementById("feedback");f.hidden=false;
+ const explanation=q.explain||"Đáp án đúng: "+q.choices[q.answer];
+ f.innerHTML='<b>'+(right?"✓ Chính xác!":"✗ Chưa đúng rồi.")+'</b><br>'+explanation+(q.vi?'<br><i>Dịch: '+q.vi+'</i>':"");
+ document.querySelector(".next-btn").disabled=false;document.getElementById("scoreText").textContent="Đúng "+correctInSet+" câu trong lượt này";
+}
+function nextQuestion(){
+ if(currentIndex<currentSet.length-1){currentIndex++;renderQuestion();return;}
+ const percent=Math.round(correctInSet/currentSet.length*100);
+ quizArea.innerHTML='<div class="quiz-head"><div><p class="eyebrow">HOÀN THÀNH</p><h2>Bạn đã hoàn thành: '+activeTitle+'</h2></div></div><div class="result-summary"><strong>'+correctInSet+'/'+currentSet.length+'</strong><span>Đúng '+percent+'% số câu trong lượt này.</span></div><p class="result-note">Các câu trả lời sai đã được lưu vào mục “Ôn tập câu đã sai” để bạn luyện lại.</p><button class="next-btn" id="retry">Làm lại bộ này</button> <button class="close-quiz" id="closeResult">Đóng</button>';
+ document.getElementById("retry").onclick=()=>startQuiz(currentSet,activeTitle,mode);document.getElementById("closeResult").onclick=()=>quizArea.hidden=true;
+}
+function startWrong(){
+ const wrong=new Set(saved.wrongIds);const qs=allQuestions.filter(q=>wrong.has(keyOf(q)));
+ if(!qs.length){alert("Bạn chưa có câu sai nào. Hãy làm một vài bài luyện tập trước nhé!");return;}
+ startQuiz(qs,"Ôn tập "+qs.length+" câu đã sai");
+}
+function startVocabulary(){
+ const shuffled=[...vocab].sort(()=>Math.random()-.5);
+ vocabSet=shuffled.map(([word,meaning],i)=>{
+  const wrongMeanings=shuffled.filter(x=>x[0]!==word).slice(i%7,i%7+3).map(x=>x[1]);
+  const options=[meaning,...wrongMeanings].sort(()=>Math.random()-.5);
+  return {part:"vocab",q:"Từ tiếng Anh “"+word+"” có nghĩa là gì?",choices:options,answer:options.indexOf(meaning),explain:"“"+word+"” có nghĩa là: "+meaning+"."};
+ });
+ startQuiz(vocabSet,"Trắc nghiệm chọn nghĩa từ vựng","vocab");
+}
+function showProgress(){
+ const total=allQuestions.length,accuracy=saved.done?Math.round(saved.correct/saved.done*100):0;
+ progressPanel.hidden=false;progressPanel.innerHTML="";
+ const title=document.createElement("h2");title.textContent="Thống kê học tập";progressPanel.append(title);
+ const grid=document.createElement("div");grid.className="progress-grid";
+ [["Lượt trả lời",saved.done],["Trả lời đúng",saved.correct],["Độ chính xác",accuracy+"%"],["Câu sai cần ôn",saved.wrongIds.length],["Câu hỏi hiện có",total],["Lần học gần nhất",saved.lastStudy?new Date(saved.lastStudy).toLocaleDateString("vi-VN"):"Chưa có"]].forEach(([k,v])=>{const d=document.createElement("div");d.className="progress-stat";const b=document.createElement("b");b.textContent=v;const s=document.createElement("span");s.textContent=k;d.append(b,s);grid.append(d);});progressPanel.append(grid);
+ const h=document.createElement("h3");h.textContent="Lịch sử luyện tập gần đây";progressPanel.append(h);
+ if(!saved.history.length){const p=document.createElement("p");p.textContent="Bạn chưa có lịch sử. Hãy bắt đầu làm một bài luyện tập!";progressPanel.append(p);}
+ else{const list=document.createElement("div");list.className="history-list";saved.history.slice(0,12).forEach(x=>{const row=document.createElement("div");row.className="history-row";const a=document.createElement("span");a.textContent=x.title;const b=document.createElement("small");b.textContent=x.date+" · "+(x.correct?"Trả lời đúng":"Trả lời sai");row.append(a,b);list.append(row);});progressPanel.append(list);}
+ const reset=document.createElement("button");reset.className="close-quiz";reset.textContent="Xóa tiến trình trên thiết bị này";reset.onclick=()=>{if(confirm("Bạn có chắc muốn xóa toàn bộ thống kê, câu sai và lịch sử trên thiết bị này?")){saved={...initial};persist();updateStats();showProgress();}};progressPanel.append(reset);
+ progressPanel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function speak(text){if(!("speechSynthesis"in window)){alert("Trình duyệt chưa hỗ trợ phát âm thanh.");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.88;speechSynthesis.speak(u);}
+document.querySelectorAll("[data-part]").forEach(b=>b.addEventListener("click",()=>startPart(b.dataset.part)));
+document.getElementById("startReading").onclick=()=>document.getElementById("practice").scrollIntoView({behavior:"smooth"});
+document.getElementById("reviewWrong").onclick=startWrong;
+document.getElementById("startVocab").onclick=startVocabulary;
+document.getElementById("showProgress").onclick=showProgress;
+updateStats();buildLibrary();
 let installPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;const btn=document.getElementById("installBtn");btn.hidden=false;btn.onclick=async()=>{if(installPrompt){installPrompt.prompt();installPrompt=null;}};});
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
