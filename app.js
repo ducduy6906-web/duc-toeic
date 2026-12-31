@@ -99,6 +99,7 @@ function renderQuestion(){
  const progressText=document.createElement("div");progressText.className="practice-progress-text";progressText.textContent="Đang ở câu "+(currentIndex+1)+" / "+currentSet.length+" · Đã qua "+currentIndex+" câu";
  const progressTrack=document.createElement("div");progressTrack.className="practice-progress-track";const progressFill=document.createElement("div");progressFill.className="practice-progress-fill";progressFill.style.width=(currentIndex/currentSet.length*100)+"%";progressTrack.append(progressFill);progressWrap.append(progressText,progressTrack);quizArea.append(progressWrap);
  const meta=document.createElement("div");meta.className="question-meta";meta.textContent="CÂU "+(currentIndex+1)+" / "+currentSet.length;quizArea.append(meta);
+ if(q.passage){const passage=document.createElement("div");passage.className="passage-text";passage.textContent=q.passage;quizArea.append(passage);}
  const question=document.createElement("div");question.className="question-text";question.textContent=q.q;quizArea.append(question);
  if(q.audio){const listen=document.createElement("button");listen.className="install-btn";listen.textContent="🔊 Nghe câu tiếng Anh";listen.onclick=()=>speak(q.audio);quizArea.append(listen);}
  const answers=document.createElement("div");answers.className="answers";
